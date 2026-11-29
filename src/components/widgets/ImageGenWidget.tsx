@@ -8,6 +8,7 @@ import { PERCHANCE_PHOTO_URL } from '@/adapters/perchance';
 import { Wan22Panel } from '@/components/widgets/Wan22Panel';
 import { SwaprPanel } from '@/components/widgets/SwaprPanel';
 import { WanExtendPanel } from '@/components/widgets/WanExtendPanel';
+import { ExtendV2Panel } from '@/components/widgets/ExtendV2Panel';
 import { cn } from '@/lib/cn';
 import { useImageStore, type ImageGenModel } from '@/store/imageStore';
 import { useVaultStore } from '@/store/vaultStore';
@@ -55,6 +56,17 @@ export function ImageGenWidget({ widget }: WidgetRenderProps) {
         </button>
         <button
           type="button"
+          aria-pressed={model === 'extendV2'}
+          className={cn(
+            'hud-btn-ghost min-h-[48px] whitespace-normal px-1 text-center text-[11px] leading-tight',
+            model === 'extendV2' && 'hud-btn-primary',
+          )}
+          onClick={() => setModel('extendV2')}
+        >
+          Extend v2
+        </button>
+        <button
+          type="button"
           aria-pressed={model === 'swapr'}
           className={cn(
             'hud-btn-ghost min-h-[48px] whitespace-normal px-1 text-center text-[11px] leading-tight',
@@ -81,6 +93,7 @@ export function ImageGenWidget({ widget }: WidgetRenderProps) {
 function ModelPanel({ model }: { model: ImageGenModel }) {
   if (model === 'wan22') return <Wan22Panel />;
   if (model === 'wanExtend') return <WanExtendPanel />;
+  if (model === 'extendV2') return <ExtendV2Panel />;
   if (model === 'swapr') return <SwaprPanel />;
   return <StillsPanel />;
 }
