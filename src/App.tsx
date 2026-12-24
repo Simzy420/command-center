@@ -2,6 +2,7 @@ import { AddWidgetSheet } from '@/components/shell/AddWidgetSheet';
 import { BoardSwitcher } from '@/components/shell/BoardSwitcher';
 import { EntitySwarm } from '@/components/shell/EntitySwarm';
 import { GridBoard } from '@/components/shell/GridBoard';
+import { HermesButton } from '@/components/shell/HermesButton';
 import { MobileDock } from '@/components/shell/MobileDock';
 import { PreviewBanner } from '@/components/shell/PreviewBanner';
 import { SideDrawer } from '@/components/shell/SideDrawer';
@@ -22,6 +23,7 @@ export default function App() {
     <div className="app-shell min-h-dvh">
       <PreviewBanner />
       <TopBar />
+      <HermesButton />
       <EntitySwarm />
       <BoardSwitcher />
       <GridBoard />
